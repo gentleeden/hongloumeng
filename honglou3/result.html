@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#8a1f2d">
+<meta name="description" content="红楼梦中人——测试结果卡片。">
+<title>红楼梦中人 · 测试结果</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ========== 结果页 ========== -->
+  <section class="result-page">
+    <p class="result-kicker">测 试 结 果</p>
+    <div class="result-card" id="result-card"></div>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btn-share">分享卡片</button>
+      <button class="btn btn-soft" id="btn-copy">复制文案</button>
+      <a class="btn btn-ghost" id="btn-retry" href="quiz.html">重新测试</a>
+    </div>
+    <a class="back-home" href="index.html">‹ 返回首页</a>
+  </section>
+
+</div>
+
+<!-- ========== 分享弹窗 ========== -->
+<div class="modal" id="share-modal">
+  <div class="modal-mask" id="share-mask"></div>
+  <div class="modal-body">
+    <img id="share-img" alt="分享卡片">
+    <p class="modal-tip">长按图片保存到相册，即可分享到朋友圈</p>
+    <button class="btn btn-ghost modal-close" id="share-close">关 闭</button>
+  </div>
+</div>
+
+<!-- ========== Toast ========== -->
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/result.js"></script>
+</body>
+</html>

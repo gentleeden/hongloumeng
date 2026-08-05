@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>红楼梦中人</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            /* 原图垂直渐变底色 */
+            background: linear-gradient(180deg, #ec6464 0%, #ffddbc 55%, #c4e7e7 100%);
+            font-family: "Microsoft YaHei", sans-serif;
+            position: relative;
+        }
+
+        /* ========== 分层切片元素 从上至下、从底层到顶层 ========== */
+
+        /* 1.状态栏切片 */
+        .slice-status-bar {
+            width: 100%;
+            height: 46px;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* 2.主标题切片 */
+        .slice-title-main {
+            width: 70%;
+			height: 24vw;
+            text-align: center;
+    
+            margin: 30px auto;
+            font-size: 62px;
+            color: #fff8dc;
+            text-shadow: 2px 2px 4px #c25c5c;
+            font-weight: 700;
+			background: url("./images/title_text.png") no-repeat center;
+			background-size: contain;
+            position: relative;
+			animation: titleGlow 3.2s ease-in-out infinite alternate;
+        }
+		@keyframes titleGlow{
+            from{filter: drop-shadow(0 0 3px #ffddb3);}
+            to{filter: drop-shadow(0 0 10px #ffedcc);}
+        }
+        .slice-title-sub {
+            width: 100%;
+            text-align: center;
+            margin-top:8px;
+            font-size:14px;
+            color:#683535;
+            letter-spacing:2px;
+        }
+
+        /* 3.中间花窗主视觉切片（单独切出的镂空圆窗人物背景图） */
+        .slice-center-frame {
+            width: 82vw;
+            height: 70vw;
+            margin: 32px auto;
+            /* 将此处替换为你切出来的花窗图片路径 */
+            background: url("./images/center_frame.png") no-repeat center;
+            background-size: contain;
+            position: relative;
+            z-index: 10;
+			animation: frameFloat 4s ease-in-out infinite;
+        }
+		@keyframes frameFloat {
+            0%{transform: translateY(0px);}
+            50%{transform: translateY(-12px);}
+            100%{transform: translateY(0px);}
+			}
+
+        /* 4.右上角月亮切片 */
+        .slice-moon {
+            position: absolute;
+            top:52px;
+            right:16px;
+            width:52px;
+            height:52px;
+            background: url("./images/moon.png") no-repeat center;
+            background-size: contain;
+            z-index: 2;
+        }
+
+        /* 5.右侧桃花枝切片 */
+        .slice-peach-branch {
+            position: absolute;
+            right:0;
+            top:126px;
+            width: 165px;
+            height: 330px;
+            background: url("./images/flower_branch.png") no-repeat right top;
+            background-size: contain;
+            z-index: 15;
+			animation: branchSway 5s ease-in-out infinite;
+        }
+		@keyframes branchSway {
+            0%{transform: rotate(0deg);}
+            50%{transform: rotate(2.5deg);}
+            100%{transform: rotate(0deg);}
+        }
+		  /* 5.左侧栏杆切片 */
+        .slice-langan-left {
+            position: absolute;
+            left:0;
+            top:180px;
+            width: 150px;
+            height: 330px;
+            background: url("./images/langan.png") no-repeat right top;
+            background-size: contain;
+            z-index: -2;
+        }
+
+        /* 6.左上角祥云切片 */
+        .slice-cloud-left {
+            position: absolute;
+            top:66px;
+            left:0px;
+            width:185px;
+            height:145px;
+            background: url("./images/cloud.png") no-repeat left top;
+            background-size: contain;
+            z-index: -1;
+			animation: cloudMove 7s ease-in-out infinite;
+        }
+		@keyframes cloudMove{
+            0%{transform:translate(0,0)}
+            50%{transform:translateX(-18px) translateY(-8px)}
+            100%{transform:translate(0,0)}
+        }
+
+        /* 7.左下角远山切片 */
+        .slice-mountain-left {
+            position:absolute;
+            bottom:130px;
+            left:0;
+            width:205px;
+            height:245px;
+            background: url("./images/mountain_left.png") no-repeat bottom left;
+            background-size: contain;
+            z-index:1;
+			animation: mountainWave 6s ease-in-out infinite alternate;
+        }
+		
+
+        /* 8.右下角远山切片 */
+        .slice-mountain-right {
+            position:absolute;
+            bottom:0;
+            right:0;
+            width:235px;
+            height:265px;
+            background: url("./images/mountain_right.png") no-repeat bottom right;
+            background-size: contain;
+            z-index:1;
+			animation: mountainWave 7.5s ease-in-out infinite alternate;
+        }
+        @keyframes mountainWave{
+            from{transform: translateY(0px);opacity:0.55;}
+            to{transform: translateY(-6px);opacity:0.7;}
+        }
+
+        /* 9.右侧轻纱飘带切片 */
+        .slice-veil {
+            position:absolute;
+            right:0;
+            top:0;
+            width:130px;
+            height:100vh;
+            background: url("./images/veil.png") no-repeat right;
+            background-size: contain;
+            z-index:1;
+			animation: veilFlutter 4.5s ease-in-out infinite;
+        }
+        @keyframes veilFlutter{
+            0%{transform: skewX(0deg); opacity:0.4;}
+            50%{transform: skewX(-7deg); opacity:0.65;}
+            100%{transform: skewX(0deg); opacity:0.4;}
+        }
+        /* 10.立即测试按钮切片 */
+        .slice-btn-wrap{
+            margin-top:56px;
+            text-align:center;
+            position:relative;
+            z-index:10;
+        }
+        .slice-test-button{
+            width: auto;
+            padding:10px 100px;
+            border:none;
+            font-size:36px;
+            font-weight:bold;
+            color:#702e2e;
+            /* 按钮切片图片 */
+            background: url("./images/test_btn.png") no-repeat center;
+            background-size:100% 100%;
+            cursor: pointer;
+        }
+        .slice-test-button:active{
+            transform: scale(0.96);
+        }
+
+        /* 11.底部提示文字切片 */
+        .slice-desc-text{
+            margin-top:18px;
+            text-align:center;
+            font-size:12px;
+            color:#703939;
+            position:relative;
+            z-index:10;
+        }
+
+        /* 12.飘落花瓣粒子，独立花瓣切片 */
+        .petal-item{
+            position:absolute;
+            width:18px;
+            height:18px;
+            background: url("./images/petal.png") no-repeat center;
+            background-size: contain;
+            opacity: 0.8;
+            z-index: 99;
+            animation: petalFall 6s linear infinite;
+        }
+        @keyframes petalFall {
+            0% {
+                top:-30px;
+                transform: rotate(0deg);
+            }
+            100% {
+                top:100vh;
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 最底层 背景渐变图层 */
+        .bg-base-layer{
+            width:100vw;
+            height:100vh;
+            position:absolute;
+            top:0;
+            left:0;
+            z-index:0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 底层渐变背景 -->
+    <div class="bg-base-layer"></div>
+
+    <!-- 切片1 状态栏 -->
+    <div class="slice-status-bar">
+        
+    </div>
+
+    <!-- 切片2 标题 -->
+    <div class="slice-title-main"> </div>
+    <div class="slice-title-sub"></div>
+
+    <!-- 切片3 中间花窗主视觉 -->
+    <div class="slice-center-frame"></div>
+
+    <!-- 切片4 月亮 -->
+    <div class="slice-moon"></div>
+
+    <!-- 切片5 桃花枝 -->
+    <div class="slice-peach-branch"></div>
+	
+	<!-- 切片5 栏杆 -->
+    <div class="slice-langan-left"></div>
+
+    <!-- 切片6 左侧祥云 -->
+    <div class="slice-cloud-left"></div>
+
+    <!-- 切片7 左下角山 -->
+    <div class="slice-mountain-left"></div>
+
+    <!-- 切片8 右下角山 -->
+    <div class="slice-mountain-right"></div>
+
+    <!-- 切片9 右侧薄纱 -->
+    <div class="slice-veil"></div>
+
+    <!-- 切片10 测试按钮 -->
+    <div class="slice-btn-wrap">
+        <!-- <button class="slice-test-button" id="btn-start" href="quiz.html"></button> -->
+		
+		<a class="slice-test-button" id="btn-start" href="quiz.html"></a>
+    </div>
+
+    <!-- 切片11 底部说明文字 -->
+    <div class="slice-desc-text">共10题 约3分钟完成</div>
+
+    <script>
+        // 升级版随机花瓣，速度、大小、旋转方向全部随机
+        function spawnPetal(){
+            const petalDom = document.createElement('div');
+            petalDom.classList.add("petal-item");
+            // 随机花瓣尺寸
+            const size = 10 + Math.random() * 22;
+            petalDom.style.width = size + 'px';
+            petalDom.style.height = size + 'px';
+            petalDom.style.left = Math.random() * 100 + "vw";
+            // 随机动画时长
+            const fallTime = 6 + Math.random() * 3;
+            // 随机旋转方向
+            const rotateDir = Math.random()>0.5 ? 1 : -1;
+
+            petalDom.animate([
+                {transform: `translateY(0px) rotate(0deg)`},
+                {transform: `translateY(100vh) translateX(${rotateDir * 120}px) rotate(${rotateDir*360}deg)`}
+            ],{
+                duration: fallTime*1000,
+                easing: 'ease-in-out'
+            })
+
+            document.body.appendChild(petalDom);
+            setTimeout(()=> petalDom.remove(), fallTime *1000)
+        }
+        setInterval(spawnPetal,280);
+
+        // 按钮点击事件
+        const startBtn = document.getElementById('startTestBtn');
+        startBtn.addEventListener("click", ()=>{
+            alert("开始金陵十二钗性格测试");
+            // location.href = "./quiz.html"
+        })
+    </script>
+</body>
+</html>

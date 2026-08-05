@@ -1,0 +1,538 @@
+/* ============ 基础 ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --red: #8a1f2d;
+  --red-deep: #6e1520;
+  --gold: #b08d2e;
+  --gold-light: #d9b95c;
+  --paper: #f7edd8;
+  --paper-deep: #efe0c0;
+  --ink: #3b2a20;
+  --ink-light: #7a6452;
+}
+
+html, body { height: 100%; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  background: #2a1618;
+  color: var(--ink);
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(186, 122, 63, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(138, 31, 45, 0.12), transparent 45%),
+    linear-gradient(180deg, #faf3e2 0%, #f3e6c8 55%, #ebd9b4 100%);
+}
+
+/* ============ 页面视图 ============ */
+#view-home {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 22px 34px;
+}
+#view-home.hidden { display: none; }
+
+#view-gallery {
+  display: none;
+  padding: 24px 22px 34px;
+}
+#view-gallery.active { display: block; animation: screenIn 0.45s ease both; }
+
+.quiz-page, .result-page {
+  padding: 24px 22px 40px;
+  animation: screenIn 0.45s ease both;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ 按钮 ============ */
+.btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  font-size: 17px;
+  letter-spacing: 4px;
+  padding: 14px 0;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.96); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #a32337, var(--red-deep));
+  color: #f9e9c8;
+  box-shadow: 0 6px 16px rgba(138, 31, 45, 0.35);
+}
+.btn-soft {
+  background: linear-gradient(135deg, #d9b95c, #b08d2e);
+  color: #fff8e8;
+  box-shadow: 0 6px 16px rgba(176, 141, 46, 0.35);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--red);
+  border: 1px solid rgba(138, 31, 45, 0.45);
+}
+
+/* ============ 首页 ============ */
+.home-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+  padding: 30px 8px 20px;
+}
+
+.home-seal {
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 26px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #c0392b, #8a1f2d);
+  color: #f7e9c4;
+  font-size: 52px;
+  font-family: "STKaiti", "KaiTi", serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(138, 31, 45, 0.4), inset 0 0 0 3px rgba(247, 233, 196, 0.55);
+  transform: rotate(-6deg);
+  animation: sealPulse 2.6s ease-in-out infinite;
+}
+@keyframes sealPulse {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(-6deg) scale(1.05); }
+}
+
+.home-title {
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: 52px;
+  color: var(--red-deep);
+  letter-spacing: 8px;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+  margin-bottom: 10px;
+}
+
+.home-subtitle {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 21px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.home-desc {
+  font-size: 13px;
+  color: var(--ink-light);
+  letter-spacing: 1px;
+  line-height: 1.8;
+  margin-bottom: 34px;
+}
+
+#btn-start { margin-bottom: 14px; }
+#btn-gallery { margin-bottom: 30px; }
+
+.home-tip {
+  font-size: 11px;
+  color: rgba(123, 100, 82, 0.7);
+  letter-spacing: 1px;
+}
+
+/* ============ 落花 ============ */
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 12px;
+  height: 16px;
+  border-radius: 60% 10% 60% 10%;
+  background: linear-gradient(135deg, rgba(235, 151, 168, 0.95), rgba(214, 105, 130, 0.75));
+  opacity: 0;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.85; }
+  100% { transform: translateY(105vh) rotate(340deg); opacity: 0; }
+}
+
+/* ============ 问答页 ============ */
+.quiz-header {
+  padding: 8px 2px 18px;
+}
+.quiz-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.quiz-count {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 17px;
+  color: var(--red-deep);
+  letter-spacing: 2px;
+}
+.quiz-name {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 13px;
+  color: var(--ink-light);
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+.progress {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(138, 31, 45, 0.14);
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  width: 10%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  transition: width 0.35s ease;
+}
+
+.quiz-body { padding-top: 6px; transition: opacity 0.22s ease, transform 0.22s ease; }
+.quiz-body.advancing { opacity: 0; transform: translateY(-8px); }
+
+.question {
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: 23px;
+  font-weight: normal;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 26px;
+  padding: 6px 2px;
+}
+
+.options { display: flex; flex-direction: column; gap: 14px; }
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(138, 31, 45, 0.18);
+  box-shadow: 0 3px 10px rgba(59, 42, 32, 0.06);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  animation: optionIn 0.4s ease both;
+}
+@keyframes optionIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.option:nth-child(2) { animation-delay: 0.05s; }
+.option:nth-child(3) { animation-delay: 0.1s; }
+.option:nth-child(4) { animation-delay: 0.15s; }
+.option:nth-child(5) { animation-delay: 0.2s; }
+
+.option:active { transform: scale(0.98); }
+.option.picked {
+  border-color: var(--red);
+  background: rgba(138, 31, 45, 0.09);
+  transform: scale(0.98);
+}
+
+.opt-key {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(138, 31, 45, 0.55);
+  color: var(--red-deep);
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.opt-text {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* ============ 结果页 ============ */
+.result-kicker {
+  text-align: center;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 6px;
+  margin-bottom: 16px;
+}
+
+.result-card {
+  --c: #8a1f2d;
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(175deg, #fffaf0 0%, #f9efd9 100%);
+  border: 1px solid rgba(176, 141, 46, 0.55);
+  box-shadow: 0 14px 34px rgba(59, 42, 32, 0.22);
+  padding: 30px 24px 28px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  animation: cardIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(26px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.result-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--c), var(--gold-light), var(--c));
+}
+.result-card::after {
+  content: "梦";
+  position: absolute;
+  right: -14px;
+  bottom: -18px;
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  background: var(--c);
+  color: #f7e9c4;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.r-book {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #fff;
+  background: var(--c);
+  border-radius: 99px;
+  padding: 5px 14px;
+  margin-bottom: 16px;
+}
+
+.r-name {
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: 46px;
+  color: var(--red-deep);
+  letter-spacing: 6px;
+  margin-bottom: 6px;
+}
+
+.r-match {
+  font-size: 13px;
+  color: var(--ink-light);
+  margin-bottom: 12px;
+}
+.r-match b { color: var(--c); font-size: 15px; }
+
+.r-tagline {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 16px;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.r-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.r-tag {
+  font-size: 12px;
+  color: var(--c);
+  border: 1px solid var(--c);
+  border-radius: 99px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.r-analysis {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--ink);
+  text-align: justify;
+}
+
+.r-hidden {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(176, 141, 46, 0.6);
+  font-size: 12.5px;
+  color: var(--ink-light);
+  line-height: 1.7;
+}
+
+.result-actions { display: flex; flex-direction: column; gap: 13px; }
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--ink-light);
+  text-decoration: none;
+}
+
+/* ============ 人物图鉴 ============ */
+.gallery-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+  color: var(--red-deep);
+  padding: 4px 2px 18px;
+}
+.back-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(138, 31, 45, 0.5);
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--red-deep);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  padding-bottom: 20px;
+}
+.g-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 16px 14px 14px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(138, 31, 45, 0.16);
+  box-shadow: 0 3px 10px rgba(59, 42, 32, 0.06);
+  overflow: hidden;
+}
+.g-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--c, var(--red));
+}
+.g-name {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 22px;
+  color: var(--red-deep);
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
+.g-book {
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.g-quote {
+  font-size: 12px;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+/* ============ 分享弹窗 ============ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.modal.open { display: flex; }
+.modal-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 16, 18, 0.72);
+  backdrop-filter: blur(3px);
+}
+.modal-body {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  max-width: 360px;
+  text-align: center;
+}
+.modal-body img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  display: block;
+}
+.modal-tip {
+  color: #f3e3c0;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin: 16px 0 14px;
+}
+.modal-close {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f3e3c0;
+  border-color: rgba(243, 227, 192, 0.6);
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+/* ============ Toast ============ */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%) scale(0.9);
+  z-index: 99;
+  background: rgba(43, 24, 26, 0.92);
+  color: #f7e9c4;
+  font-size: 14px;
+  letter-spacing: 1px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
